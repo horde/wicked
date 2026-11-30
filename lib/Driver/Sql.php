@@ -59,12 +59,12 @@ class Wicked_Driver_Sql extends Wicked_Driver
      * back to in-request memoization only.
      *
      * Resolved from the site-configured PSR-16 backend (see
-     * {@see \Horde\Core\Factory\SimpleCacheFactory}) — HashTable/Redis,
+     * {@see Horde\Core\Factory\SimpleCacheFactory}) — HashTable/Redis,
      * APCu, File, SQL, or NullStorage. The driver treats this as an
-     * opaque {@see \Psr\SimpleCache\CacheInterface}: the concrete
+     * opaque {@see Psr\SimpleCache\CacheInterface}: the concrete
      * storage never leaks into wicked.
      *
-     * @var \Psr\SimpleCache\CacheInterface|null
+     * @var Psr\SimpleCache\CacheInterface|null
      */
     protected $_cache;
 
@@ -94,7 +94,7 @@ class Wicked_Driver_Sql extends Wicked_Driver
      * Cache key for the id => name map returned by
      * {@see self::getPages()}. Small (~30 KB for ~900 pages) and hit on
      * essentially every page view via
-     * {@see \Wicked_Driver::getPageId()} / {@see \Wicked_Driver::pageExists()},
+     * {@see Wicked_Driver::getPageId()} / {@see Wicked_Driver::pageExists()},
      * so it is the hottest driver-side cache entry by call volume.
      */
     private const CACHE_KEY_PAGENAMES = 'wicked.driver.pagenames';
@@ -498,7 +498,7 @@ class Wicked_Driver_Sql extends Wicked_Driver
 
     public function getLikePages($pagename)
     {
-        if (Horde_String::isUpper($pagename, 'UTF-8')) {
+        if (Horde\Util\HordeString::isUpper($pagename, 'UTF-8')) {
             $firstword = $pagename;
             $lastword = null;
         } else {

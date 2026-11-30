@@ -18,6 +18,9 @@ use Horde\Injector\Injector;
 use Horde\Wicked\WickedConfig;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class Wicked_Unit_Factory_DriverTest extends TestCase
 {
     public function testGetDbAcceptsNamespacedInjector(): void

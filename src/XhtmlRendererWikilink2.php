@@ -51,7 +51,7 @@ class XhtmlRendererWikilink2 extends XhtmlRendererWikilink
             // use the callback function
             $exists = call_user_func($callback, $page);
         } else {
-        $config = $injector->get('WickedConfig');
+            $config = $injector->get('WickedConfig');
             // no callback, go to the naive page array.
             $list = $this->getConf('pages');
             if (is_array($list)) {
@@ -79,7 +79,7 @@ class XhtmlRendererWikilink2 extends XhtmlRendererWikilink
             $start = '<a' . $css . ' href="' . $this->textEncode($href) . '">';
             $end = '</a>';
         } else {
-        $config = $injector->get('WickedConfig');
+            $config = $injector->get('WickedConfig');
             $new_url = $this->getConf('new_url');
             if (!$new_url) {
                 return $this->textEncode($text);
