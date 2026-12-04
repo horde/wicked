@@ -55,7 +55,7 @@ class Wicked_Application extends Horde_Registry_Application
 {
     /**
      */
-    public $version = '3.3.1-RC2';
+    public $version = '3.3.2-RC3';
 
     protected function _bootstrap()
     {
